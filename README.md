@@ -1,4 +1,6 @@
-<img width="1218" height="470" alt="image" src="https://github.com/user-attachments/assets/a8a6caf0-01c2-4cf2-8ea9-a5750c4b3010" />
+<img width="1342" height="887" alt="Screenshot 2026-12-12 162350" src="https://github.com/user-attachments/assets/fd8f9b57-3124-4fa0-a354-fceda30f0d20" />
+<img width="1158" height="926" alt="Screenshot 2026-12-12 162345" src="https://github.com/user-attachments/assets/5b78d25a-a41b-4649-93be-cf1d90bf11cf" />
+
 # MyTask
 
 A personal task agent. Type tasks in plain language, let the agent review your list, and approve any follow-ups it drafts. Nothing is sent without your approval.
