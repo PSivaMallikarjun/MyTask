@@ -1,19 +1,21 @@
-const post = (url, body) =>
+const req = (method, url, body) =>
   fetch(`/api${url}`, {
-    method: "POST",
+    method,
     headers: { "Content-Type": "application/json" },
     body: body ? JSON.stringify(body) : undefined,
-  }).then((r) => r.json());
-const get = (url) => fetch(`/api${url}`).then((r) => r.json());
+  }).then(async (r) => {
+    if (!r.ok) throw new Error(`Request failed (${r.status})`);
+    return r.json();
+  });
 
 export const api = {
-  tasks: () => get("/tasks"),
-  capture: (text) => post("/tasks/capture", { text }),
-  done: (id) => post(`/tasks/${id}/done`),
-  goal: (goal) => post("/goals", { goal }),
-  followups: () => get("/followups"),
-  proposeFollowup: (id) => post(`/tasks/${id}/followup`),
-  approve: (id) => post(`/followups/${id}/approve`),
-  reject: (id) => post(`/followups/${id}/reject`),
-  insights: () => get("/insights"),
+  tasks: () => req("GET", "/tasks"),
+  capture: (text) => req("POST", "/tasks/capture", { text }),
+  done: (id) => req("POST", `/tasks/${id}/done`),
+  goal: (goal) => req("POST", "/goals", { goal }),
+  followups: () => req("GET", "/followups"),
+  proposeFollowup: (id) => req("POST", `/tasks/${id}/followup`),
+  approve: (id) => req("POST", `/followups/${id}/approve`),
+  reject: (id) => req("POST", `/followups/${id}/reject`),
+  insights: () => req("GET", "/insights"),
 };
